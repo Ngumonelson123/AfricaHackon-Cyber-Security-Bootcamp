@@ -1,1 +1,6 @@
 dvwp-vulnerable-lab/
+Final-Exam-Lab/kali-lab.pem
+Final-Exam-Lab/terraform/.terraform/
+Final-Exam-Lab/terraform/terraform.tfstate*
+Final-Exam-Lab/terraform/.terraform.lock.hcl
+Final-Exam-Lab/terraform/tfplan

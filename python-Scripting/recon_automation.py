@@ -220,6 +220,8 @@ def main() -> int:
     parser.add_argument("--httpx-path", default="", help="Explicit path to the (ProjectDiscovery) httpx binary")
     parser.add_argument("--discord-webhook", default="", help="Discord webhook URL for a completion notification")
     parser.add_argument("--timeout", type=int, default=300, help="Per-tool subprocess timeout in seconds")
+    parser.add_argument("--out-file", default="", help="Output file for all subdomains (default: <domain>.txt)")
+    parser.add_argument("--live-file", default="", help="Output file for live subdomains (default: <domain>_live.txt)")
     args = parser.parse_args()
 
     domain = args.domain.strip().lower()
@@ -233,8 +235,8 @@ def main() -> int:
         log(f"ERROR: could not create output directory '{args.output_dir}': {exc}")
         return 1
 
-    subdomains_file = os.path.join(args.output_dir, f"{domain}.txt")
-    live_file = os.path.join(args.output_dir, f"{domain}_live.txt")
+    subdomains_file = args.out_file or os.path.join(args.output_dir, f"{domain}.txt")
+    live_file = args.live_file or os.path.join(args.output_dir, f"{domain}_live.txt")
 
     subfinder_bin = resolve_tool(args.subfinder_path, "subfinder", "SOURCE")
     if not subfinder_bin:
